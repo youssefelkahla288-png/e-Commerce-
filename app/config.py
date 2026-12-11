@@ -17,9 +17,6 @@ from dotenv import load_dotenv
 # __file__ is THIS file (app/config.py); .parent is app/; .parent.parent is the root.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Load conventional settings first, then the project's `api.env` fallback.
-# Ignore directories (as `.env` currently is here) and preserve existing process
-# environment values and values already loaded from the first file.
 for _env_file in (BASE_DIR / ".env", BASE_DIR / "api.env"):
     if _env_file.is_file():
         load_dotenv(_env_file, override=False)
