@@ -3,16 +3,29 @@
 import streamlit as st
 
 from app.agent import ask_agent
+from app.config import settings
 
 st.set_page_config(page_title="TechStore Assistant", page_icon="🛍️")
 st.title("🛍️ TechStore Assistant")
 st.caption("Ask me about our products (prices, stock, brands) or our policies (shipping, returns, warranty).")
 
-mode_label = st.sidebar.radio(
-    "Mode de réponse",
-    ("Local — sans IA", "OpenAI — clé API requise"),
-    index=0,
-)
+openai_available = bool(settings.openai_api_key)
+if openai_available:
+    mode_label = st.sidebar.radio(
+        "Mode de réponse",
+        ("Local — sans IA", "OpenAI — clé API requise"),
+        index=0,
+    )
+else:
+    st.sidebar.radio(
+        "Mode de réponse",
+        ("Local — sans IA",),
+        index=0,
+    )
+    st.sidebar.warning(
+        "Mode OpenAI indisponible : aucune clé OPENAI_API_KEY n’est configurée."
+    )
+    mode_label = "Local — sans IA"
 mode = "local" if mode_label.startswith("Local") else "openai"
 if mode == "local":
     st.sidebar.caption("La FAQ et la base locale sont utilisées. Aucun appel réseau n'est effectué.")
